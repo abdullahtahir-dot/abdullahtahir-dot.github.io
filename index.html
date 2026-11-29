@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdullah Tahir – Flutter Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6FB; --surface:#FFFFFF; --ink:#0F1B33; --muted:#52607A; --line:#D9E1EF;
+  --blue:#1F6FEB; --blue-ink:#FFFFFF; --sun:#FFD23F; --sun-ink:#2A2100;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1222; --surface:#141D33; --ink:#E8EDF7; --muted:#9AA8C4; --line:#26324F;
+    --blue:#5B9BFF; --blue-ink:#07142B; --sun:#F4C430; --sun-ink:#231B00;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1222; --surface:#141D33; --ink:#E8EDF7; --muted:#9AA8C4; --line:#26324F;
+  --blue:#5B9BFF; --blue-ink:#07142B; --sun:#F4C430; --sun-ink:#231B00;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px}
+nav div a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:500}
+nav div a:hover{color:var(--ink)}
+
+.hero{display:grid;gap:36px;padding:36px 0 64px;align-items:center}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr .9fr;padding:72px 0 96px}}
+.hero h1{font-size:clamp(40px,9vw,72px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:34em;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.fill{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+
+/* the flashcard: the one memorable element */
+.deck{max-width:380px;width:100%;justify-self:center}
+.card{min-height:250px;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.card.ans{background:var(--sun);color:var(--sun-ink);border-color:var(--ink)}
+.card.turn{animation:turn .35s ease}
+@keyframes turn{from{transform:rotateX(70deg) scale(.96);opacity:.4}to{transform:none;opacity:1}}
+.card small{font-weight:700;opacity:.7}
+.card p{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;line-height:1.25;margin:16px 0;color:inherit;max-width:none}
+.ctrl{display:flex;gap:10px;margin-top:26px}
+.ctrl .btn{flex:1;padding:11px 10px;font-size:15px}
+.count{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,6vw,40px);font-weight:800;margin-bottom:20px}
+.about{max-width:38em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:0}
+.chips li{padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:500}
+.chips li.on{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
+
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.proj+.proj{margin-top:16px}
+.proj h3{font-size:24px;margin-bottom:8px}
+.proj p{color:var(--muted);margin:0 0 14px}
+.proj ul{margin:0 0 18px;padding-left:20px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--sun);color:var(--sun-ink);margin-bottom:12px}
+.next h3{font-size:20px}
+
+.contact p{color:var(--muted);max-width:34em}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.card.turn{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+  <nav>
+    <b>Abdullah Tahir</b>
+    <div><a href="#projects">Projects</a><a href="#web3">Web3</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>I build mobile apps with Flutter.</h1>
+      <p>I’m Abdullah, an app developer who likes clean screens and simple code. Right now I’m building real projects during my App Development internship at CodeAlpha.</p>
+      <div class="btns">
+        <a class="btn fill" href="#projects">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="deck">
+      <div class="card" id="card" aria-live="polite">
+        <small id="label">Question</small>
+        <p id="text"></p>
+        <small>Tap the buttons below</small>
+      </div>
+      <div class="ctrl">
+        <button class="btn" id="prev">Previous</button>
+        <button class="btn fill" id="show">Show answer</button>
+        <button class="btn" id="next">Next</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="proj">
+      <span class="tag">project task 1</span>
+      <h3>Flashcard Quiz App</h3>
+      <p>A study app where every card has a question on the front and the answer on the back. The card at the top of this page works the same way.</p>
+      <ul>
+        <li>Show Answer button, plus Next and Previous navigation</li>
+        <li>Add, edit, and delete your own flashcards</li>
+        <li>Cards are saved on the device, so they are still there after you close the app</li>
+      </ul>
+      <p style="margin:0 0 18px"><b>Built with:</b> Flutter, Dart, shared_preferences</p>
+      <a class="btn fill" href="https://github.com/abdullahtahir-dot/AbdullahTahir_FlashcardQuizApp" target="_blank" rel="noopener" id="gh1">View code on GitHub</a>
+    </article>
+    <article class="proj">
+      <span class="tag">project task 2 </span>
+      <h3>Random Quote Generator</h3>
+      <p>A minimal app that shows a random quote with its author the moment you open it.</p>
+      <ul>
+        <li>New Quote button that shows a different quote on every tap</li>
+        <li>Quote text and author name displayed clearly</li>
+        <li>Clean, minimal screen with nothing extra</li>
+      </ul>
+      <p style="margin:0 0 18px"><b>Built with:</b> Flutter, Dart</p>
+      <a class="btn fill" href="https://github.com/abdullahtahir-dot/AbdullahTahir_RandomQuoteGenerator" target="_blank" rel="noopener" id="gh2">View code on GitHub</a>
+    </article>
+    <article class="proj next">
+      <h3>Up next: Fitness Tracker</h3>
+      <p style="margin:0">Log workouts and calories, then see daily progress on a simple dashboard.</p>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="chips">
+      <li class="on">Flutter</li><li class="on">Dart</li><li class="on">Mobile UI</li>
+      <li>Local storage</li><li>Git &amp; GitHub</li><li>Learning: Firebase</li><li>Learning: Rust &amp; Web3</li>
+    </ul>
+  </section>
+
+  <section id="web3">
+    <h2>Web3 &amp; blockchain</h2>
+    <p class="about">Alongside mobile apps, I’m studying protocol and core development: the software that keeps a blockchain network running. I’m learning the fundamentals and building up from there.</p>
+    <p class="about" style="margin:18px 0 10px"><b>What I’m studying:</b></p>
+    <ul class="chips" style="margin-bottom:24px">
+      <li class="on">Protocol / Core Dev</li><li>Rust</li><li>Go</li><li>C++</li><li>Consensus engines</li><li>P2P networks</li>
+    </ul>
+    <a class="btn fill" href="https://hireincrypto.com/u/xmbroker160224" target="_blank" rel="noopener">My HireInCrypto profile</a>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p class="about">I’m an app developer in training. I learn by building small, finished projects and sharing them publicly. I’m also curious about blockchain and protocol engineering, and I’m exploring it alongside my mobile work. I’m open to internships and junior roles.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let’s talk</h2>
+    <p>Have an internship, a project, or feedback on my work? I’d like to hear from you.</p>
+    <div class="btns" style="margin-top:20px">
+      <a class="btn fill" href="mailto:sardaarabdullah301@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/abdullah-tahir-2572a0449" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/abdullahtahir-dot" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Abdullah Tahir</footer>
+</div>
+
+<script>
+var deck=[
+ {q:"Who is Abdullah Tahir?",a:"A Flutter developer who builds clean, simple mobile apps."},
+ {q:"What am I working on right now?",a:"Real app projects during my App Development internship at CodeAlpha."},
+ {q:"What have I built?",a:"A Flashcard Quiz App with add, edit, delete, and saved cards."},
+ {q:"What am I learning next?",a:"Firebase, and more about blockchain and Rust."}
+];
+var i=0,shown=false;
+var card=document.getElementById('card'),label=document.getElementById('label'),
+    text=document.getElementById('text'),count=document.getElementById('count'),
+    show=document.getElementById('show'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function render(animate){
+  card.classList.toggle('ans',shown);
+  label.textContent=shown?'Answer':'Question';
+  text.textContent=shown?deck[i].a:deck[i].q;
+  show.textContent=shown?'Hide answer':'Show answer';
+  count.textContent='Card '+(i+1)+' of '+deck.length;
+  prev.disabled=i===0; next.disabled=i===deck.length-1;
+  prev.style.opacity=prev.disabled?.4:1; next.style.opacity=next.disabled?.4:1;
+  if(animate){card.classList.remove('turn');void card.offsetWidth;card.classList.add('turn');}
+}
+show.onclick=function(){shown=!shown;render(true)};
+prev.onclick=function(){if(i>0){i--;shown=false;render(true)}};
+next.onclick=function(){if(i<deck.length-1){i++;shown=false;render(true)}};
+render(false);
+
+/* AI neural-network background */
+(function(){
+ var c=document.getElementById('net'),x=c.getContext('2d'),W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2),lw=innerWidth;
+ var still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function size(){
+  W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;
+  var n=Math.max(28,Math.min(Math.round(innerWidth*innerHeight/14000),70));
+  P=[];for(var k=0;k<n;k++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*dpr,vy:(Math.random()-.5)*.25*dpr});
+ }
+ function draw(){
+  var col=getComputedStyle(document.documentElement).getPropertyValue('--blue').trim()||'#1F6FEB';
+  x.clearRect(0,0,W,H);x.strokeStyle=col;x.fillStyle=col;
+  var R=150*dpr;
+  for(var i=0;i<P.length;i++){
+   var a=P[i];
+   if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
+   for(var j=i+1;j<P.length;j++){
+    var b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<R){x.globalAlpha=(1-d/R)*.3;x.lineWidth=dpr;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
+   }
+   x.globalAlpha=.55;x.beginPath();x.arc(a.x,a.y,2.2*dpr,0,6.283);x.fill();
+  }
+  if(!still)requestAnimationFrame(draw);
+ }
+ size();draw();
+ addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;size();if(still)draw();}});
+})();
+</script>
+</body>
+</html>
